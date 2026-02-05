@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class NoiseyPatronDestroyer : MonoBehaviour
 {
+    //MK - REFERENCES THE GAME MANAGER INSTEAD OF CONTROLLER
     public bool isRunningAway;
     private Quaternion targetRotation;
     [SerializeField] private float speed = 10f;
@@ -17,15 +18,15 @@ public class NoiseyPatronDestroyer : MonoBehaviour
     public static int hits = 0;
     public Scorer scorer;
     public int noiseAmount = 15;
-    private OverbookedController player;
+    private Lvl2GameManager gameManager;
     void Start()
     {// make sure the scorer is connected here so that the score goes up when patron is shushed
         scorer = FindAnyObjectByType<Scorer>();
-        player = FindAnyObjectByType<OverbookedController>();
+        gameManager = FindAnyObjectByType<Lvl2GameManager>();
 
-        if (player != null)
+        if (gameManager != null)
         {
-            player.AddPatronNoise(noiseAmount);
+            gameManager.AddPatronNoise(noiseAmount);
         }
     }
     
@@ -43,9 +44,9 @@ public class NoiseyPatronDestroyer : MonoBehaviour
          if (transform.position.x > xRange ||  transform.position.z > zRange||
              transform.position.x <-xRange || transform.position.z < -zRange)
         {
-            if (player != null)
+            if (gameManager != null)
             {
-                player.RemovePatronNoise(noiseAmount);
+                gameManager.RemovePatronNoise(noiseAmount);
             }
             Destroy(gameObject);
         }

@@ -6933,6 +6933,54 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1252425518}
   m_Mesh: {fileID: 10210, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &1254891899
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1254891901}
+  - component: {fileID: 1254891900}
+  m_Layer: 0
+  m_Name: GameManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1254891900
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1254891899}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c1730198cdceeaa41b82c11cbf0b8285, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Lvl2GameManager
+  healthBar: {fileID: 787970850}
+  maxNoise: 200
+  currentNoise: 0
+  noisePerPatron: 15
+--- !u!4 &1254891901
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1254891899}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -1.78861, y: 0, z: 6.34078}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &1288349076 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7440766323892093505, guid: 8757e61dc351e504baf562c98c3c4bb1, type: 3}
@@ -9061,15 +9109,11 @@ MonoBehaviour:
   xRange: 10
   zRange: 10
   turnSpeed: 100
-  projectilePrefab: {fileID: 0}
+  projectilePrefab: {fileID: 36685160562973186, guid: 1a4795d0d56144cbba6cd0bd9f0769fa, type: 3}
   Spacebar: {fileID: 8300000, guid: cfde2182744ad4c4087a6b6831b43617, type: 3}
   shushConeAngle: 60
   shushRange: 6
   shushParticles: {fileID: 805541330}
-  healthBar: {fileID: 787970850}
-  maxNoise: 200
-  currentNoise: 0
-  noisePerPatron: 10
 --- !u!82 &8927677684714459498
 AudioSource:
   m_ObjectHideFlags: 0
@@ -9205,3 +9249,4 @@ SceneRoots:
   - {fileID: 2143984305}
   - {fileID: 505115962}
   - {fileID: 116059548}
+  - {fileID: 1254891901}
