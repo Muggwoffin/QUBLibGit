@@ -1,7 +1,5 @@
 using System.Numerics;
 using UnityEngine;
-using UnityEngine.SceneManagement;
-using UnityEngine;
 using Vector3 = UnityEngine.Vector3;
 
 public class OverbookedController : MonoBehaviour
@@ -18,10 +16,9 @@ public class OverbookedController : MonoBehaviour
     [SerializeField] private float shushConeAngle = 60f;
     [SerializeField] private float shushRange = 6f;
     [SerializeField] ParticleSystem shushParticles;
-    public HealthBar healthBar;
-    public int maxNoise;
-    public int currentNoise;
-    public int noisePerPatron = 15;
+    
+    //MK- NEW REFERENCE FOR GAME MANAGER
+    private Lvl2GameManager gameManager;
     
     AudioSource audioSource;
     private Rigidbody rb;
@@ -34,9 +31,8 @@ public class OverbookedController : MonoBehaviour
 
     private void Start()
     {
-        currentNoise = 0;
-        healthBar.SetMaxNoise(maxNoise);
-        healthBar.SetNoise(currentNoise);
+        //MK - FIND NEW MANAGER
+        gameManager = FindObjectOfType<Lvl2GameManager>();
     }
     void Update()
     { 
@@ -76,7 +72,7 @@ public class OverbookedController : MonoBehaviour
             audioSource.PlayOneShot(Spacebar);
             shushParticles.Play();
             ShushPatrons();
-            MakeNoise(10);
+            gameManager.MakeNoise(10);
 
         }
     }
@@ -104,33 +100,5 @@ public class OverbookedController : MonoBehaviour
         }
     }
 
-    public void AddPatronNoise(int amount)
-    {
-        currentNoise += amount;
-        currentNoise = Mathf.Clamp(currentNoise, 0, maxNoise);
-        healthBar.SetNoise(currentNoise);
-        Debug.Log("Noise after Patron spawns: " + currentNoise);
-    }
     
-    public void RemovePatronNoise(int amount)
-    {
-        currentNoise -= amount;
-        currentNoise = Mathf.Clamp(currentNoise, 0, maxNoise);
-        healthBar.SetNoise(currentNoise);
-        Debug.Log("Noise after Patron destroys: " + currentNoise);
-    }
-
-    void MakeNoise(int noise)
-    {
-        currentNoise += noise;
-        currentNoise = Mathf.Clamp(currentNoise, 0, maxNoise);
-        Debug.Log("Current Noise:" + currentNoise);
-        healthBar.SetNoise(currentNoise);
-
-        if (currentNoise >= maxNoise)
-        {
-            Scene currentScene = SceneManager.GetActiveScene();
-            SceneManager.LoadScene(currentScene.name);
-        }
-    }
 }
